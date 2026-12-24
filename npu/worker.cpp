@@ -6,6 +6,8 @@
 #include <cstdlib>
 #include <cstring>
 #include <vector>
+#include <memory>
+#include <algorithm>
 #include <sys/socket.h>
 #include <unistd.h>
 
@@ -23,6 +25,8 @@ int main(int argc, char **argv) {
     size_t capacity = 0, scratch_size = 0;
     ggml_backend_buffer_t scratch = nullptr;
     std::vector<float> values;
+    std::unique_ptr<char[]> staging;
+    size_t staged_capacity = 0, weight_bytes = 0, allocations = 0;
     int hdr[5], calls = 0;
     for (;;) {
         auto n = recv(fd, hdr, sizeof hdr, MSG_WAITALL);
@@ -41,8 +45,15 @@ int main(int argc, char **argv) {
             if (recv(fd, name, sizeof name, MSG_WAITALL) != sizeof name) return 15;
             name[63] = 0;
             ggml_set_name(w, name);
-            std::vector<char> data(ggml_nbytes(w));
-            if (recv(fd, data.data(), ggml_nbytes(w), MSG_WAITALL) != (ssize_t)ggml_nbytes(w)) return 6;
+            // recv overwrites the whole buffer. Do not zero-fill each matrix.
+            const size_t bytes = ggml_nbytes(w);
+            if (bytes > staged_capacity) {
+                staging.reset(new char[bytes]);
+                staged_capacity = bytes;
+                ++allocations;
+            }
+            if (recv(fd, staging.get(), bytes, MSG_WAITALL) != (ssize_t)bytes) return 6;
+            weight_bytes += bytes;
             // HTP has 64 map slots. Pack multiple projections into each allocation.
             size_t need = ggml_backend_buft_get_alloc_size(buft, w) + ggml_backend_buft_get_alignment(buft);
             if (arena.offset + need > capacity) {
@@ -55,7 +66,8 @@ int main(int argc, char **argv) {
                 arena = ggml_tallocr_new(buf);
             }
             if (ggml_tallocr_alloc(&arena, w) != GGML_STATUS_SUCCESS) return 18;
-            ggml_backend_tensor_set(w, data.data(), 0, ggml_nbytes(w));
+            ggml_backend_tensor_set(w, staging.get(), 0, bytes);
+            if (i == 224) staging.reset();
             weights.push_back(w);
         }
         if (weights[i]->ne[0] != d || weights[i]->ne[1] != rows || weights[i]->type != type) return 16;
@@ -93,6 +105,8 @@ int main(int argc, char **argv) {
         ggml_free(ctx);
     }
     fprintf(stderr, "HTP0 projections=%d matrices=%zu\n", calls, weights.size());
+    fprintf(stderr, "HTP0 weight_bytes=%zu staging_allocations=%zu weight_buffers=%zu\n",
+            weight_bytes, allocations, buffers.size());
     if (scratch) ggml_backend_buffer_free(scratch);
     for (auto b : buffers) ggml_backend_buffer_free(b);
     ggml_free(wc);

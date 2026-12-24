@@ -1,0 +1,39 @@
+{
+  "answer": "The capital of France is Paris.",
+  "ids": [
+    678,
+    7706,
+    300,
+    11406,
+    341,
+    13997,
+    13,
+    126348,
+    126081,
+    126081,
+    126081,
+    126081,
+    126081,
+    126081,
+    126081,
+    126081
+  ],
+  "visible_tokens": 7,
+  "wall_s": 9.718,
+  "peak_child_kib": 5918532,
+  "forward_ms": [
+    6727.5,
+    547.8,
+    533.2,
+    538.7
+  ],
+  "timed_calls": 900,
+  "distinct_matrices": 225,
+  "first_forward_ms": 6727.5,
+  "later_median_ms": 538.7,
+  "backend": "htp",
+  "schema_version": 1,
+  "weight_bytes": 4428644352,
+  "staging_allocations": 3,
+  "weight_buffers": 25
+}

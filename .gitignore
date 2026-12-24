@@ -11,3 +11,4 @@ __pycache__/
 *.gguf
 core*
 !results/code-16.json
+!results/quick.json

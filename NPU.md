@@ -23,4 +23,4 @@ python3 ../snapdragon-x2-hexengine-lab/scripts/guard.py --monitor-memory \
 python3 benchmark.py local/comparison --replay
 ```
 
-The checker requires a positive cycle count for each expected matrix on every step by total count. It reports token differences separately. Detailed logs include device addresses and stay local. The JSON records process wall time including model loading, computation and teardown, excluding tokenizer initialization. Peak child RSS is the maximum individual child high-water mark and excludes a full accounting of shared device memory.
+The checker requires one positive-cycle event per matrix between each pair of step boundaries. A repeated event in another step cannot replace a missing event. The report compares visible answers separately from complete ID streams and gives the first differing slot using zero-based indexing. Detailed logs include device addresses and stay local. The JSON records process wall time including model loading, computation and teardown, excluding tokenizer initialization. Peak child RSS is the maximum individual child high-water mark and excludes a full accounting of shared device memory.

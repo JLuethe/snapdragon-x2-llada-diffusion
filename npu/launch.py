@@ -4,7 +4,7 @@ import socket
 import subprocess
 
 
-def hybrid(cmd, profile):
+def check_npu():
     for device in ("/dev/fastrpc-cdsp", "/dev/dri/renderD128"):
         if not os.access(device, os.R_OK | os.W_OK):
             raise PermissionError(f"Need read and write access to {device}")
@@ -14,7 +14,14 @@ def hybrid(cmd, profile):
     plugin = z/'local/npu/safe/standard/libggml-hexagon.so'
     for file in (plugin, rpc/'libcdsprpc.so', dsp/'libggml-htp-v81.so', Path('build/htp-worker')):
         if not file.is_file():
-            raise FileNotFoundError(file)
+            raise FileNotFoundError(f"Missing {file}. See NPU.md and run ./npu/build.sh.")
+    if not os.access("build/htp-worker", os.X_OK):
+        raise PermissionError("Rebuild the executable with ./npu/build.sh")
+    return z, rpc, dsp, plugin
+
+
+def hybrid(cmd, profile):
+    z, rpc, dsp, plugin = check_npu()
     env = dict(HOME=os.environ['HOME'], PATH=os.environ['PATH'], ADSP_LIBRARY_PATH=str(dsp),
                LD_LIBRARY_PATH=f"{z}/local/npu/lib:{dsp}:{rpc}:{z}/build/bin",
                GGML_HEXAGON_HOSTBUF="0", GGML_HEXAGON_OPLOWER="0", GGML_HEXAGON_MM_SELECT="2",

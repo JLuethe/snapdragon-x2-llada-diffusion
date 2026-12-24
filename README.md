@@ -1,6 +1,19 @@
 # LLaDA-8B-Instruct on Snapdragon X2
 
+[Improvement backlog](TASKS.md)
+
 Run a masked diffusion language model locally on the ASUS Zenbook A16, tested with a Snapdragon X2 Elite Extreme, 48 GB of shared memory and ARM64 Linux. Choose CPU inference or a hybrid CPU and Hexagon v81 runner. Both use the same [Q4_K_M GGUF](https://huggingface.co/diffuse-cpp/LLaDA-8B-Instruct-GGUF).
+
+## Short checks
+
+```bash
+./run-llada --check --npu
+python3 benchmark.py --quick npu
+```
+
+The first command checks file presence, model size and device permissions without running inference. The second runs one four-step Paris request with a 14-second timeout and one second for forced termination. It uses GNU timeout and never retries. Substitute `cpu` for `npu` in the second command to test CPU alone. The timeout applies only to quick checks.
+
+The [first capped NPU result](results/quick.json) took 9.72 seconds after tokenization. The first forward pass took 6.73 seconds and the median of the three later passes was 539 ms. All 16 IDs matched the [saved CPU result](results/bench.json). The worker reused a host buffer, requiring three staging allocations across 225 matrices. A single observation cannot establish a speedup.
 
 ## Try it
 
