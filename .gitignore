@@ -12,3 +12,4 @@ __pycache__/
 core*
 !results/code-16.json
 !results/quick.json
+!results/x2.json

@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+z=${ZAYA_ROOT:-../snapdragon-x2-zaya-diffusion}
+case "${1:-htp}" in
+  htp) dst=models/LLaDA-8B-X2-HTP.v81 ;;
+  mixed) dst=models/LLaDA-8B-X2-HTP-Mixed.v81 ;;
+  *) echo 'Use ./pack-x2 [htp|mixed]' >&2; exit 2 ;;
+esac
+head -1 results/SHA256SUMS | sha256sum -c -
+tmp="$dst.part.$$"
+trap 'rm -f "$tmp"' EXIT
+LD_LIBRARY_PATH="$z/build/bin" build/x2-pack models/llada-8b-q4km.gguf "$tmp" "${1:-htp}"
+mv "$tmp" "$dst"

@@ -21,3 +21,4 @@ fi
 sha256sum -c results/SHA256SUMS
 cmake -S diffuse-cpp -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --target diffuse-cli -j4
+./x2/build.sh --cpu

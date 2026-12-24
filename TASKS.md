@@ -2,7 +2,7 @@
 
 Start with offline tests and saved profiles. When hardware is needed, use one short foreground request at a time. For this pass the time budget is 15 seconds per request. Do not queue a sweep.
 
-The [short NPU check](results/quick.json) verified 900 timed projections and matched all 16 saved CPU IDs. The first difference on the older eight-step code case was slot 3 (zero-based), before either answer ended. The next optimization is to measure the three parts of startup before changing the weight transport.
+The [short NPU check](results/quick.json) verified 900 timed projections and matched all 16 saved CPU IDs. The first difference on the older eight-step code case was slot 3 (zero-based), before either answer ended. The [resident session and packed runtime](RESIDENT.md) now bypass socket transfers of the weights and reuse graphs. Separate upload and file paging measurements are still open.
 
 ## P0 · Make quick checks dependable
 
@@ -25,10 +25,10 @@ The [short NPU check](results/quick.json) verified 900 timed projections and mat
 - [x] Avoid zero-filling each weight before the socket overwrites it.
 - [x] Account for weight bytes and staging allocations in the worker summary.
 - [ ] Time GGUF load, weight transfer and device repacking separately.
-- [ ] Check the direct GGUF offsets against every tensor name and shape offline.
-- [ ] Prototype read-only weight mapping in the worker to avoid a socket copy.
+- [x] Check the direct GGUF offsets against every tensor name and shape offline.
+- [x] Prototype read-only weight mapping in the worker to avoid a socket copy.
 - [ ] Compare one mapped projection against a saved CPU reference.
-- [ ] Cache immutable graph metadata for repeated activation shapes.
+- [x] Cache immutable graph metadata for repeated activation shapes.
 - [ ] Evaluate shared activation buffers with a synthetic round trip.
 - [ ] Compute the exact number of HTP mappings before allocation.
 - [ ] Estimate peak shared memory without counting shared pages twice.
@@ -38,7 +38,7 @@ The [short NPU check](results/quick.json) verified 900 timed projections and mat
 - [x] Locate the first differing ID in the saved coding comparison.
 - [x] Separate differences after EOS from visible differences.
 - [ ] Verify the single-turn prompt against the official template.
-- [ ] Test whitespace, emoji and multiline prompts offline.
+- [x] Test whitespace, emoji and multiline prompts offline.
 - [x] Validate both end markers and output without a marker.
 - [ ] Distinguish invalid syntax from extra Markdown on the coding prompt.
 - [ ] Check arithmetic using parsed numbers and explicit expected answers.
@@ -51,11 +51,11 @@ The [short NPU check](results/quick.json) verified 900 timed projections and mat
 
 - [x] Provide a concise hardware readiness report.
 - [ ] Confirm timeout cleanup leaves no orphan process.
-- [ ] Show only useful progress and errors during interactive use.
+- [x] Show only useful progress and errors during interactive use.
 - [x] Add a JSON schema version to new comparison reports.
 - [ ] Separate answer tokens from padding in rate calculations.
-- [ ] Record runtime and model revisions in the report.
-- [ ] Record the CPU affinity and temperature guard used by each probe.
+- [x] Record runtime and model revisions in the report.
+- [x] Record the CPU affinity and temperature guard used by each probe.
 - [ ] Check that interrupted downloads resume safely.
 - [ ] Replace the source rewrite with a version-checked patch.
 - [ ] Check the clean build path without downloading the model again.

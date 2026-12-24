@@ -20,12 +20,17 @@ def check_npu():
     return z, rpc, dsp, plugin
 
 
-def hybrid(cmd, profile):
+def device_environment(profile):
     z, rpc, dsp, plugin = check_npu()
     env = dict(HOME=os.environ['HOME'], PATH=os.environ['PATH'], ADSP_LIBRARY_PATH=str(dsp),
                LD_LIBRARY_PATH=f"{z}/local/npu/lib:{dsp}:{rpc}:{z}/build/bin",
                GGML_HEXAGON_HOSTBUF="0", GGML_HEXAGON_OPLOWER="0", GGML_HEXAGON_MM_SELECT="2",
                GGML_HEXAGON_VERBOSE=str(int(profile)), GGML_HEXAGON_PROFILE=str(int(profile)), ZAYA_STRICT="1")
+    return env, plugin
+
+
+def hybrid(cmd, profile):
+    env, plugin = device_environment(profile)
     cpu, htp = socket.socketpair()
     with cpu, htp, subprocess.Popen(
         ["build/htp-worker", plugin, str(htp.fileno())],
