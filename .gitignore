@@ -1,0 +1,12 @@
+.venv/
+build*/
+diffuse-cpp/
+models/
+tokenizer/
+local/
+results/*
+!results/SHA256SUMS
+!results/bench.json
+__pycache__/
+*.gguf
+core*
