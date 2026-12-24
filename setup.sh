@@ -16,7 +16,7 @@ for f in tokenizer.json tokenizer_config.json; do
 done
 file=llada-8b-q4km.gguf
 if [[ ! -f models/$file || $(stat -c%s "models/$file") -lt 5465720256 ]]; then
-    curl -fsSL --retry 5 -C - -o "models/$file" "https://huggingface.co/diffuse-cpp/LLaDA-8B-Instruct-GGUF/resolve/main/$file"
+    curl -fsSL --retry 5 -C - -o "models/$file" "https://huggingface.co/diffuse-cpp/LLaDA-8B-Instruct-GGUF/resolve/f80c9ca008bc4de577abe02790cb323e431702fe/$file"
 fi
 sha256sum -c results/SHA256SUMS
 cmake -S diffuse-cpp -B build -DCMAKE_BUILD_TYPE=Release

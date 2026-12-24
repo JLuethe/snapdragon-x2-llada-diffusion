@@ -1,0 +1,231 @@
+[
+  {
+    "prompt": "What is the capital of France?",
+    "steps": 4,
+    "slots": 16,
+    "threads": 4,
+    "cpu": {
+      "answer": "The capital of France is Paris.",
+      "ids": [
+        678,
+        7706,
+        300,
+        11406,
+        341,
+        13997,
+        13,
+        126348,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081
+      ],
+      "visible_tokens": 7,
+      "wall_s": 11.508,
+      "peak_child_kib": 5918512,
+      "forward_ms": [
+        2718.9,
+        2717.2,
+        2716.7,
+        2716.6
+      ],
+      "timed_calls": 0,
+      "distinct_matrices": 0
+    },
+    "htp": {
+      "answer": "The capital of France is Paris.",
+      "ids": [
+        678,
+        7706,
+        300,
+        11406,
+        341,
+        13997,
+        13,
+        126348,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081
+      ],
+      "visible_tokens": 7,
+      "wall_s": 10.742,
+      "peak_child_kib": 5919816,
+      "forward_ms": [
+        7874.9,
+        516.1,
+        495.2,
+        493.0
+      ],
+      "timed_calls": 900,
+      "distinct_matrices": 225
+    },
+    "all_ids_match": true
+  },
+  {
+    "prompt": "What is 7 plus 5? Answer with just the number.",
+    "steps": 8,
+    "slots": 16,
+    "threads": 4,
+    "cpu": {
+      "answer": "12",
+      "ids": [
+        16,
+        17,
+        126348,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081
+      ],
+      "visible_tokens": 2,
+      "wall_s": 41.781,
+      "peak_child_kib": 6034664,
+      "forward_ms": [
+        5137.7,
+        5137.8,
+        5136.6,
+        5137.3,
+        5137.7,
+        5138.2,
+        5135.8,
+        5135.0
+      ],
+      "timed_calls": 0,
+      "distinct_matrices": 0
+    },
+    "htp": {
+      "answer": "12",
+      "ids": [
+        16,
+        17,
+        126348,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081
+      ],
+      "visible_tokens": 2,
+      "wall_s": 13.516,
+      "peak_child_kib": 6030920,
+      "forward_ms": [
+        7765.4,
+        656.8,
+        639.9,
+        576.1,
+        626.0,
+        652.8,
+        624.3,
+        562.7
+      ],
+      "timed_calls": 1800,
+      "distinct_matrices": 225
+    },
+    "all_ids_match": true
+  },
+  {
+    "prompt": "Complete this Python expression to square x. Reply only with the expression.",
+    "steps": 8,
+    "slots": 16,
+    "threads": 4,
+    "cpu": {
+      "answer": "```python\nsquared_x = x ** ** 2",
+      "ids": [
+        2891,
+        18514,
+        198,
+        82,
+        52564,
+        8473,
+        373,
+        1529,
+        5321,
+        5321,
+        220,
+        17,
+        126081,
+        2891,
+        126348,
+        126081
+      ],
+      "visible_tokens": 12,
+      "wall_s": 41.771,
+      "peak_child_kib": 6033280,
+      "forward_ms": [
+        5136.1,
+        5136.4,
+        5137.8,
+        5136.4,
+        5137.1,
+        5137.3,
+        5136.6,
+        5135.8
+      ],
+      "timed_calls": 0,
+      "distinct_matrices": 0
+    },
+    "htp": {
+      "answer": "```python\nx * x\n```",
+      "ids": [
+        2891,
+        18514,
+        198,
+        87,
+        500,
+        1529,
+        198,
+        2891,
+        126348,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081,
+        126081
+      ],
+      "visible_tokens": 8,
+      "wall_s": 12.497,
+      "peak_child_kib": 6032220,
+      "forward_ms": [
+        6856.1,
+        643.5,
+        558.2,
+        558.3,
+        627.0,
+        653.2,
+        640.3,
+        557.6
+      ],
+      "timed_calls": 1800,
+      "distinct_matrices": 225
+    },
+    "all_ids_match": false
+  }
+]

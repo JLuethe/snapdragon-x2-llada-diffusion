@@ -1,4 +1,14 @@
 #!/bin/bash
 set -eu
 cd "$(dirname "$0")"
-exec .venv/bin/python run.py "$@"
+if [[ ! -x .venv/bin/python || ! -x build/diffuse-cli ]]; then
+    echo 'Run ./setup.sh before the first request.' >&2
+    exit 1
+fi
+for arg in "$@"; do
+    case "$arg" in
+        --profile|--json) exec .venv/bin/python run.py "$@" ;;
+    esac
+done
+# Keep the upstream runtime's tokenization hints out of ordinary answers.
+exec .venv/bin/python run.py "$@" 2> >(tr "\r" "\n" | grep --line-buffered -vE '^(ggml-hex:|load_backend:|\[diffuse\]|Loading model|  step |Generated token IDs:|Decode with:|$)' >&2)
