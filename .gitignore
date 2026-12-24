@@ -10,3 +10,4 @@ results/*
 __pycache__/
 *.gguf
 core*
+!results/code-16.json

@@ -30,6 +30,16 @@ Each time covers one process invocation after tokenization, including model star
 
 Both paths answered Paris and 12 correctly. At eight steps the CPU emitted an invalid double exponent operator. Hexagon returned valid `x * x` inside a Markdown fence despite a request for just the expression. Exact token agreement and answer quality are separate checks.
 
+### Retest with one position per step
+
+With [16 steps on the same coding prompt](results/code-16.json), **both returned exactly `x * x`** and matched all 16 output IDs. CPU took 82.96 seconds and hybrid took 16.96 seconds. This separate test used the worker's call counter with detailed profiling off. It recorded 3,600 projections across 225 matrices. The default schedule uses this setting for 16 slots.
+
+```bash
+prompt="Complete this Python expression to square x. Reply only with the expression."
+./run-llada "$prompt" --json
+./run-llada "$prompt" --json --npu
+```
+
 ## Inspect and reproduce
 
 - `--json` emits the answer, all output IDs, visible token count and wall time. The displayed answer stops at the first turn or text end marker.
