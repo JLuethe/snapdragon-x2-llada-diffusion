@@ -4,6 +4,15 @@ Start with offline tests and saved profiles. When hardware is needed, use one sh
 
 The [short NPU check](results/quick.json) verified 900 timed projections and matched all 16 saved CPU IDs. The first difference on the older eight-step code case was slot 3 (zero-based), before either answer ended. The [resident session and packed runtime](RESIDENT.md) now bypass socket transfers of the weights and reuse graphs. Separate upload and file paging measurements are still open.
 
+## Experimental fast decoder
+
+- [x] Add smaller output blocks and stop after filling gaps before EOS or EOT.
+- [x] Cache KV between steps and recompute changed and unresolved rows with periodic refresh.
+- [x] Add confidence and entropy thresholds and score only pending positions.
+- [x] Bind projection activations directly to shared FastRPC memory.
+- [ ] Investigate premature stops and incorrect counting in the [short checks](FAST.md).
+- [ ] Compare multi-block answers with full recomputation on hardware.
+
 ## P0 · Make quick checks dependable
 
 - [x] Add a single-command check for the Paris prompt with a wall-clock limit.
@@ -43,7 +52,7 @@ The [short NPU check](results/quick.json) verified 900 timed projections and mat
 - [ ] Distinguish invalid syntax from extra Markdown on the coding prompt.
 - [ ] Check arithmetic using parsed numbers and explicit expected answers.
 - [ ] Compare selected CPU and HTP logits at the first divergent step.
-- [ ] Compare cache and uncached active positions using a tiny fixture.
+- [x] Compare cache and uncached active positions using a tiny fixture.
 - [ ] Check odd and even sequence widths for ARM kernel selection.
 - [ ] Verify the worker rejects unsupported tensor shapes before upload.
 

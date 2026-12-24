@@ -80,9 +80,18 @@ int main(int argc, char **argv) try {
     madvise(file.base, file.size, MADV_DONTNEED);
     fprintf(stderr, "X2 packed=%u buffers=%zu ready_ms=%.2f\n", idx.count, buffers.size(),
             std::chrono::duration<double, std::milli>(Clock::now() - start).count());
-    std::array<Graph, 98> cache{};
-    auto ctx = ggml_init({8u << 20, nullptr, true});
-    int width = 0, builds = 0, hits = 0, calls = 0;
+    // The vocabulary head sees only pending positions. Do not evict the layer
+    // graphs when the head width changes. Bound layer metadata with four banks.
+    struct Bank {
+        ggml_context *ctx = nullptr;
+        std::array<Graph, 98> ops{};
+        int width = 0;
+        int used = -1;
+    };
+    std::array<Bank, 4> banks{};
+    std::array<Graph, 129> heads{};
+    auto head_ctx = ggml_init({4u << 20, nullptr, true});
+    int builds = 0, hits = 0, calls = 0;
     for (;;) {
         Request req{};
         ssize_t n = recv(fd, &req, sizeof req, MSG_WAITALL);
@@ -90,12 +99,27 @@ int main(int argc, char **argv) try {
             break;
         require(n == sizeof req && req.op >= 0 && req.op < 98 && req.width > 0 && req.width <= 128,
                 "bad dispatch");
-        if (width != req.width) {
-            width = req.width;
-            cache = {};
-            ggml_reset(ctx);
+        const int width = req.width;
+        auto ctx = head_ctx;
+        Graph *slot = &heads[width];
+        if (req.op != 96) {
+            auto bank =
+                std::find_if(banks.begin(), banks.end(), [&](const Bank &b) { return b.width == width; });
+            if (bank == banks.end()) {
+                bank = std::min_element(banks.begin(), banks.end(),
+                                        [](const Bank &a, const Bank &b) { return a.used < b.used; });
+                bank->width = width;
+                bank->ops = {};
+                if (bank->ctx)
+                    ggml_reset(bank->ctx);
+                else
+                    bank->ctx = ggml_init({4u << 20, nullptr, true});
+            }
+            bank->used = calls;
+            ctx = bank->ctx;
+            slot = &bank->ops[req.op];
         }
-        Graph &g = cache[req.op];
+        Graph &g = *slot;
         if (!g.gf) {
             ++builds;
             auto alloc = ggml_tallocr_new(scratch);
@@ -142,7 +166,10 @@ int main(int argc, char **argv) try {
         require(send(fd, &g.reply, sizeof g.reply, MSG_NOSIGNAL) == sizeof g.reply, "reply");
     }
     fprintf(stderr, "X2 graph_builds=%d graph_hits=%d dispatches=%d\n", builds, hits, calls);
-    ggml_free(ctx);
+    for (auto &bank : banks)
+        if (bank.ctx)
+            ggml_free(bank.ctx);
+    ggml_free(head_ctx);
     ggml_backend_buffer_free(scratch);
     for (auto b : buffers)
         ggml_backend_buffer_free(b);

@@ -4,6 +4,10 @@
 
 Run a masked diffusion language model locally on the ASUS Zenbook A16, tested with a Snapdragon X2 Elite Extreme, 48 GB of shared memory and ARM64 Linux. Choose CPU inference or a hybrid CPU and Hexagon v81 runner. Both use the same [Q4_K_M GGUF](https://huggingface.co/diffuse-cpp/LLaDA-8B-Instruct-GGUF).
 
+## Experimental fast chat
+
+Run `./chat --layout htp --fast` after [building and packing](RESIDENT.md#build-and-convert). The [block decoder](FAST.md) answered a warm Paris prompt in 0.56–0.57 seconds. It can stop too early and failed short counting tests. Use the original mode below for comparison.
+
 ## Resident X2 chat
 
 The prepared Zenbook can keep all 225 projections on Hexagon between prompts. For a fresh checkout, follow the [build and packing guide](RESIDENT.md#build-and-convert) first.

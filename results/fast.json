@@ -1,0 +1,821 @@
+{
+  "prompts": [
+    "What is the capital of France?",
+    "What is the capital of France?",
+    "What is 7 plus 5? Answer with just the number.",
+    "Complete this Python expression to square x. Reply only with the expression."
+  ],
+  "profiles": [
+    {
+      "turns": [
+        {
+          "cold": true,
+          "answer": "The capital of France is Paris.",
+          "ids": [
+            678,
+            7706,
+            300,
+            11406,
+            341,
+            13997,
+            13,
+            126348
+          ],
+          "visible_tokens": 7,
+          "prompt_tokens": 20,
+          "wall_s": 2.6103,
+          "steps_ms": [
+            2342.05,
+            228.888
+          ],
+          "steps": 2,
+          "block": 16,
+          "slots": 32,
+          "trace": [
+            {
+              "context": 36,
+              "active": 36,
+              "scored": 16,
+              "revealed": 12
+            },
+            {
+              "context": 36,
+              "active": 16,
+              "scored": 4,
+              "revealed": 4
+            }
+          ],
+          "reused_rows": 20,
+          "blocks": 1,
+          "stopped": true,
+          "entropy": 0.3,
+          "confidence": 0.93,
+          "refresh": 4,
+          "visible_tps": 2.68
+        },
+        {
+          "cold": false,
+          "answer": "The capital of France is Paris.",
+          "ids": [
+            678,
+            7706,
+            300,
+            11406,
+            341,
+            13997,
+            13,
+            126348
+          ],
+          "visible_tokens": 7,
+          "prompt_tokens": 20,
+          "wall_s": 0.5731,
+          "steps_ms": [
+            334.554,
+            233.352
+          ],
+          "steps": 2,
+          "block": 16,
+          "slots": 32,
+          "trace": [
+            {
+              "context": 36,
+              "active": 36,
+              "scored": 16,
+              "revealed": 12
+            },
+            {
+              "context": 36,
+              "active": 16,
+              "scored": 4,
+              "revealed": 4
+            }
+          ],
+          "reused_rows": 20,
+          "blocks": 1,
+          "stopped": true,
+          "entropy": 0.3,
+          "confidence": 0.93,
+          "refresh": 4,
+          "visible_tps": 12.21
+        },
+        {
+          "cold": false,
+          "answer": "12",
+          "ids": [
+            16,
+            17,
+            126348
+          ],
+          "visible_tokens": 2,
+          "prompt_tokens": 27,
+          "wall_s": 0.3653,
+          "steps_ms": [
+            352.3
+          ],
+          "steps": 1,
+          "block": 16,
+          "slots": 32,
+          "trace": [
+            {
+              "context": 43,
+              "active": 43,
+              "scored": 16,
+              "revealed": 16
+            }
+          ],
+          "reused_rows": 0,
+          "blocks": 1,
+          "stopped": true,
+          "entropy": 0.3,
+          "confidence": 0.93,
+          "refresh": 4,
+          "visible_tps": 5.48
+        },
+        {
+          "cold": false,
+          "answer": "x ** 2",
+          "ids": [
+            87,
+            5321,
+            220,
+            17,
+            126348
+          ],
+          "visible_tokens": 4,
+          "prompt_tokens": 27,
+          "wall_s": 3.7747,
+          "steps_ms": [
+            334.347,
+            323.231,
+            320.854,
+            388.26,
+            313.796,
+            283.083,
+            278.808,
+            305.239,
+            289.936,
+            241.026,
+            231.587,
+            203.223,
+            254.347
+          ],
+          "steps": 13,
+          "block": 16,
+          "slots": 32,
+          "trace": [
+            {
+              "context": 43,
+              "active": 43,
+              "scored": 16,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 16,
+              "scored": 15,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 15,
+              "scored": 14,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 14,
+              "scored": 13,
+              "revealed": 2
+            },
+            {
+              "context": 43,
+              "active": 43,
+              "scored": 11,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 11,
+              "scored": 10,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 10,
+              "scored": 9,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 9,
+              "scored": 8,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 43,
+              "scored": 7,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 7,
+              "scored": 6,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 6,
+              "scored": 5,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 5,
+              "scored": 4,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 43,
+              "scored": 3,
+              "revealed": 3
+            }
+          ],
+          "reused_rows": 294,
+          "blocks": 1,
+          "stopped": true,
+          "entropy": 0.3,
+          "confidence": 0.93,
+          "refresh": 4,
+          "visible_tps": 1.06
+        }
+      ],
+      "verified": {
+        "steps": 18,
+        "timed_ops": {
+          "MUL_MAT_NX": 576,
+          "MUL_MAT": 1170,
+          "MUL_MAT_NX_SWIGLU": 576
+        },
+        "projections": 4050
+      }
+    },
+    {
+      "turns": [
+        {
+          "cold": true,
+          "answer": "The capital of France is Paris.",
+          "ids": [
+            678,
+            7706,
+            300,
+            11406,
+            341,
+            13997,
+            13,
+            126348
+          ],
+          "visible_tokens": 7,
+          "prompt_tokens": 20,
+          "wall_s": 2.5592,
+          "steps_ms": [
+            2277.26,
+            229.749
+          ],
+          "steps": 2,
+          "block": 16,
+          "slots": 32,
+          "trace": [
+            {
+              "context": 36,
+              "active": 36,
+              "scored": 16,
+              "revealed": 12
+            },
+            {
+              "context": 36,
+              "active": 16,
+              "scored": 4,
+              "revealed": 4
+            }
+          ],
+          "reused_rows": 20,
+          "blocks": 1,
+          "stopped": true,
+          "entropy": 0.3,
+          "confidence": 0.93,
+          "refresh": 4,
+          "visible_tps": 2.74
+        },
+        {
+          "cold": false,
+          "answer": "The capital of France is Paris.",
+          "ids": [
+            678,
+            7706,
+            300,
+            11406,
+            341,
+            13997,
+            13,
+            126348
+          ],
+          "visible_tokens": 7,
+          "prompt_tokens": 20,
+          "wall_s": 0.5588,
+          "steps_ms": [
+            322.74,
+            231.59
+          ],
+          "steps": 2,
+          "block": 16,
+          "slots": 32,
+          "trace": [
+            {
+              "context": 36,
+              "active": 36,
+              "scored": 16,
+              "revealed": 12
+            },
+            {
+              "context": 36,
+              "active": 16,
+              "scored": 4,
+              "revealed": 4
+            }
+          ],
+          "reused_rows": 20,
+          "blocks": 1,
+          "stopped": true,
+          "entropy": 0.3,
+          "confidence": 0.93,
+          "refresh": 4,
+          "visible_tps": 12.53
+        },
+        {
+          "cold": false,
+          "answer": "12",
+          "ids": [
+            16,
+            17,
+            126348
+          ],
+          "visible_tokens": 2,
+          "prompt_tokens": 27,
+          "wall_s": 0.4929,
+          "steps_ms": [
+            478.993
+          ],
+          "steps": 1,
+          "block": 16,
+          "slots": 32,
+          "trace": [
+            {
+              "context": 43,
+              "active": 43,
+              "scored": 16,
+              "revealed": 16
+            }
+          ],
+          "reused_rows": 0,
+          "blocks": 1,
+          "stopped": true,
+          "entropy": 0.3,
+          "confidence": 0.93,
+          "refresh": 4,
+          "visible_tps": 4.06
+        },
+        {
+          "cold": false,
+          "answer": "x ** 2",
+          "ids": [
+            87,
+            5321,
+            220,
+            17,
+            126348
+          ],
+          "visible_tokens": 4,
+          "prompt_tokens": 27,
+          "wall_s": 3.7977,
+          "steps_ms": [
+            375.913,
+            323.282,
+            328.293,
+            316.509,
+            311.868,
+            332.44,
+            276.797,
+            307.174,
+            283.923,
+            239.833,
+            248.682,
+            200.194,
+            247.09
+          ],
+          "steps": 13,
+          "block": 16,
+          "slots": 32,
+          "trace": [
+            {
+              "context": 43,
+              "active": 43,
+              "scored": 16,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 16,
+              "scored": 15,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 15,
+              "scored": 14,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 14,
+              "scored": 13,
+              "revealed": 2
+            },
+            {
+              "context": 43,
+              "active": 43,
+              "scored": 11,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 11,
+              "scored": 10,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 10,
+              "scored": 9,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 9,
+              "scored": 8,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 43,
+              "scored": 7,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 7,
+              "scored": 6,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 6,
+              "scored": 5,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 5,
+              "scored": 4,
+              "revealed": 1
+            },
+            {
+              "context": 43,
+              "active": 43,
+              "scored": 3,
+              "revealed": 3
+            }
+          ],
+          "reused_rows": 294,
+          "blocks": 1,
+          "stopped": true,
+          "entropy": 0.3,
+          "confidence": 0.93,
+          "refresh": 4,
+          "visible_tps": 1.05
+        }
+      ],
+      "verified": {
+        "steps": 18,
+        "timed_ops": {
+          "MUL_MAT_NX": 576,
+          "MUL_MAT": 1170,
+          "MUL_MAT_NX_SWIGLU": 576
+        },
+        "projections": 4050
+      }
+    }
+  ],
+  "cpu": {
+    "cold": true,
+    "answer": "The capital of France is Paris.",
+    "ids": [
+      678,
+      7706,
+      300,
+      11406,
+      341,
+      13997,
+      13,
+      126348
+    ],
+    "visible_tokens": 7,
+    "prompt_tokens": 20,
+    "wall_s": 4.4988,
+    "steps_ms": [
+      3385.43,
+      1100.77
+    ],
+    "steps": 2,
+    "block": 16,
+    "slots": 32,
+    "trace": [
+      {
+        "context": 36,
+        "active": 36,
+        "scored": 16,
+        "revealed": 12
+      },
+      {
+        "context": 36,
+        "active": 16,
+        "scored": 4,
+        "revealed": 4
+      }
+    ],
+    "reused_rows": 20,
+    "blocks": 1,
+    "stopped": true,
+    "entropy": 0.3,
+    "confidence": 0.93,
+    "refresh": 4,
+    "visible_tps": 1.56
+  },
+  "full_refresh": {
+    "cold": true,
+    "answer": "The capital of France is Paris.",
+    "ids": [
+      678,
+      7706,
+      300,
+      11406,
+      341,
+      13997,
+      13,
+      126348
+    ],
+    "visible_tokens": 7,
+    "prompt_tokens": 20,
+    "wall_s": 2.5457,
+    "steps_ms": [
+      2274.0,
+      225.837
+    ],
+    "steps": 2,
+    "block": 16,
+    "slots": 32,
+    "trace": [
+      {
+        "context": 36,
+        "active": 36,
+        "scored": 16,
+        "revealed": 12
+      },
+      {
+        "context": 36,
+        "active": 36,
+        "scored": 4,
+        "revealed": 4
+      }
+    ],
+    "reused_rows": 0,
+    "blocks": 1,
+    "stopped": true,
+    "entropy": 0.3,
+    "confidence": 0.93,
+    "refresh": 1,
+    "visible_tps": 2.75
+  },
+  "failures": [
+    {
+      "prompt": "Complete this Python expression to square x. Reply only with the expression.",
+      "turn": {
+        "cold": false,
+        "answer": "```python\nx\n```",
+        "ids": [
+          2891,
+          18514,
+          198,
+          87,
+          198,
+          2891,
+          126348
+        ],
+        "visible_tokens": 6,
+        "prompt_tokens": 27,
+        "wall_s": 1.8201,
+        "steps_ms": [
+          441.811,
+          357.74,
+          339.93,
+          311.908,
+          362.94
+        ],
+        "steps": 5,
+        "block": 8,
+        "slots": 32,
+        "trace": [
+          {
+            "context": 35,
+            "active": 35,
+            "scored": 8,
+            "revealed": 2
+          },
+          {
+            "context": 35,
+            "active": 8,
+            "scored": 6,
+            "revealed": 1
+          },
+          {
+            "context": 35,
+            "active": 6,
+            "scored": 5,
+            "revealed": 1
+          },
+          {
+            "context": 35,
+            "active": 5,
+            "scored": 4,
+            "revealed": 2
+          },
+          {
+            "context": 35,
+            "active": 35,
+            "scored": 2,
+            "revealed": 2
+          }
+        ],
+        "reused_rows": 86,
+        "blocks": 1,
+        "stopped": true,
+        "entropy": 0.5,
+        "confidence": 0.85,
+        "refresh": 4,
+        "visible_tps": 3.3
+      },
+      "steps_per_block": 8
+    },
+    {
+      "prompt": "Count from 1 to 10, separated by commas.",
+      "turn": {
+        "cold": true,
+        "answer": "",
+        "ids": [
+          126081
+        ],
+        "visible_tokens": 0,
+        "prompt_tokens": 26,
+        "wall_s": 2.891,
+        "steps_ms": [
+          2268.08,
+          234.443,
+          193.705,
+          138.694
+        ],
+        "steps": 4,
+        "block": 8,
+        "slots": 24,
+        "trace": [
+          {
+            "context": 34,
+            "active": 34,
+            "scored": 8,
+            "revealed": 2
+          },
+          {
+            "context": 34,
+            "active": 8,
+            "scored": 6,
+            "revealed": 2
+          },
+          {
+            "context": 34,
+            "active": 4,
+            "scored": 2,
+            "revealed": 1
+          },
+          {
+            "context": 34,
+            "active": 2,
+            "scored": 1,
+            "revealed": 1
+          }
+        ],
+        "reused_rows": 88,
+        "blocks": 1,
+        "stopped": true,
+        "entropy": 0.3,
+        "confidence": 0.93,
+        "refresh": 4,
+        "visible_tps": 0.0
+      },
+      "steps_per_block": 4
+    },
+    {
+      "prompt": "Count from 1 to 20, separated by commas.",
+      "turn": {
+        "cold": true,
+        "answer": "1,2,3,4,...,5,200.",
+        "ids": [
+          16,
+          11,
+          17,
+          11,
+          18,
+          11,
+          19,
+          60481,
+          20,
+          11,
+          17,
+          15,
+          15,
+          13,
+          126348
+        ],
+        "visible_tokens": 14,
+        "prompt_tokens": 26,
+        "wall_s": 3.7335,
+        "steps_ms": [
+          2297.93,
+          302.1,
+          360.119,
+          248.484,
+          293.115,
+          190.837
+        ],
+        "steps": 6,
+        "block": 16,
+        "slots": 32,
+        "trace": [
+          {
+            "context": 42,
+            "active": 42,
+            "scored": 16,
+            "revealed": 3
+          },
+          {
+            "context": 42,
+            "active": 16,
+            "scored": 13,
+            "revealed": 3
+          },
+          {
+            "context": 42,
+            "active": 13,
+            "scored": 10,
+            "revealed": 3
+          },
+          {
+            "context": 42,
+            "active": 10,
+            "scored": 7,
+            "revealed": 2
+          },
+          {
+            "context": 42,
+            "active": 42,
+            "scored": 5,
+            "revealed": 3
+          },
+          {
+            "context": 42,
+            "active": 5,
+            "scored": 2,
+            "revealed": 2
+          }
+        ],
+        "reused_rows": 124,
+        "blocks": 1,
+        "stopped": true,
+        "entropy": 0.3,
+        "confidence": 0.93,
+        "refresh": 4,
+        "visible_tps": 3.75
+      },
+      "steps_per_block": 6
+    }
+  ]
+}
