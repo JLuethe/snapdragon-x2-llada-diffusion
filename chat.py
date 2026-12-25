@@ -128,7 +128,7 @@ def main():
         a.npu = True
         a.layout = Path("models") / ("LLaDA-8B-X2-HTP" + ("-Mixed" if a.layout == "mixed" else "") + ".v81")
         if not a.layout.is_file():
-            ap.error(f"Missing {a.layout}. Run ./pack-x2 for the selected layout.")
+            ap.error(f"Missing {a.layout}. Run ./fetch-model for the selected layout.")
     limit = 128 if a.layout or a.fast else 512
     if a.n >= limit:
         ap.error(f"output slots must leave room for a prompt within {limit} positions")

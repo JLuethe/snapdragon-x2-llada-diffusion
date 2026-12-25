@@ -51,7 +51,7 @@ In a separate conversation, asking which country the city was in produced repeat
 
 1. Use `./setup.sh` for CPU and follow [the Hexagon setup](NPU.md) for the sibling ZAYA and Dory libraries and `./npu/build.sh`. The new build uses the same pinned GGML and v81 runtime.
 2. Run `./x2/build.sh`. It creates a separate packed executable from the pinned sources under build/. This keeps the original one-shot runner available.
-3. Run `./pack-x2 htp`. Optionally run `./pack-x2 mixed`. Each operation needs about 5 GB of additional free disk space. Keep the original model for CPU embeddings, normalization and metadata. Regenerate the caches if the source or tile ABI changes.
+3. Download a [published pack](https://huggingface.co/Jpluethe/LLaDA-8B-Instruct-Snapdragon-X2-HTP) with `./fetch-model htp` or `./fetch-model mixed`. To convert locally instead, run `./pack-x2 htp` or `./pack-x2 mixed`. Each operation needs about 5 GB of additional free disk space. Keep the original model for CPU embeddings, normalization and metadata. Regenerate the caches if the source or tile ABI changes.
 
 | Local file under models/ | Bytes | Purpose |
 |---|---:|---|
@@ -59,7 +59,7 @@ In a separate conversation, asking which country the city was in produced repeat
 | LLaDA-8B-X2-HTP.v81 | 4,890,845,184 | Pinned HTP tile packing |
 | LLaDA-8B-X2-HTP-Mixed.v81 | 4,920,205,312 | Q8_0 query and key in blocks 0 and 31, other matrices unchanged |
 
-The .v81 files are local projection caches, not standalone GGUF models. The mixed experiment requantizes four already quantized matrices. It cannot recover the original training precision. The converter uses the backend's tile packer, which rounds some scale values when it expands them to FP16. Runtime checks validate the index, sizes, names and shapes. Generate caches locally from the verified GGUF. No weights, SDK components or private traces are distributed here.
+The .v81 files are local projection caches, not standalone GGUF models. The mixed experiment requantizes four already quantized matrices. It cannot recover the original training precision. The converter uses the backend's tile packer, which rounds some scale values when it expands them to FP16. Runtime checks validate the index, sizes, names and shapes. The downloader checks the [published pack hashes](results/X2-SHA256SUMS) before installation. GitHub hosts the source and manifests. Hugging Face hosts the weights.
 
 ## What changed
 

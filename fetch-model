@@ -1,0 +1,36 @@
+#!/bin/bash
+# Restore the base GGUF and, optionally, a matching Hexagon projection pack.
+set -euo pipefail
+cd "$(dirname "$0")"
+case ${1:-htp} in
+    cpu) pack= ;;
+    htp) pack=LLaDA-8B-X2-HTP.v81 ;;
+    mixed) pack=LLaDA-8B-X2-HTP-Mixed.v81 ;;
+    *) echo 'Usage: ./fetch-model [cpu|htp|mixed]' >&2; exit 2 ;;
+esac
+mkdir -p models
+download_verified() {
+    local file=$1 repo=$2 rev=$3 manifest=$4
+    local dst=models/$file hash
+    hash=$(awk -v path="$dst" '$2 == path { print $1 }' "$manifest")
+    [[ $hash =~ ^[a-f0-9]{64}$ ]] || { echo "Missing checksum for $dst" >&2; exit 1; }
+    if [[ -e $dst ]]; then
+        printf '%s  %s\n' "$hash" "$dst" | sha256sum -c - || {
+            echo "Existing file failed verification. Move it aside before retrying." >&2
+            exit 1
+        }
+        return
+    fi
+    curl -fSL --retry 5 -C - -o "$dst.part" "https://huggingface.co/$repo/resolve/$rev/$file"
+    printf '%s  %s\n' "$hash" "$dst.part" | sha256sum -c - || {
+        echo "Download failed verification. Remove $dst.part before retrying." >&2
+        exit 1
+    }
+    mv "$dst.part" "$dst"
+}
+download_verified llada-8b-q4km.gguf diffuse-cpp/LLaDA-8B-Instruct-GGUF \
+    f80c9ca008bc4de577abe02790cb323e431702fe results/SHA256SUMS
+if [[ -n $pack ]]; then
+    download_verified "$pack" Jpluethe/LLaDA-8B-Instruct-Snapdragon-X2-HTP \
+        41d92d8a94690360961ef1098227ba0e2169bdce results/X2-SHA256SUMS
+fi

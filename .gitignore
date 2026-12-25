@@ -14,3 +14,4 @@ core*
 !results/quick.json
 !results/x2.json
 !results/fast.json
+!results/X2-SHA256SUMS

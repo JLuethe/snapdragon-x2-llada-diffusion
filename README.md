@@ -4,6 +4,23 @@
 
 Run a masked diffusion language model locally on the ASUS Zenbook A16, tested with a Snapdragon X2 Elite Extreme, 48 GB of shared memory and ARM64 Linux. Choose CPU inference or a hybrid CPU and Hexagon v81 runner. Both use the same [Q4_K_M GGUF](https://huggingface.co/diffuse-cpp/LLaDA-8B-Instruct-GGUF).
 
+## Download or restore weights
+
+Both custom Hexagon v81 packs are on [Hugging Face](https://huggingface.co/Jpluethe/LLaDA-8B-Instruct-Snapdragon-X2-HTP). For a new machine, follow the [runtime build guide](RESIDENT.md#build-and-convert). On an already built installation, restore the recommended configuration with these commands.
+
+```bash
+./fetch-model htp
+./chat --layout htp --fast
+```
+
+| Restore command | Files | Total disk space |
+|---|---|---:|
+| `./fetch-model cpu` | Original Q4_K_M GGUF | 5.47 GB |
+| `./fetch-model htp` | GGUF and standard v81 pack | 10.36 GB |
+| `./fetch-model mixed` | GGUF and experimental mixed v81 pack | 10.39 GB |
+
+The runner needs the GGUF even on the NPU. The packs share that file. The downloader verifies SHA-256 hashes at pinned revisions and reuses existing files. To run mixed weights, use `./chat --layout mixed`.
+
 ## Experimental fast chat
 
 Run `./chat --layout htp --fast` after [building and packing](RESIDENT.md#build-and-convert). The [block decoder](FAST.md) answered a warm Paris prompt in 0.56–0.57 seconds. It can stop too early and failed short counting tests. Use the original mode below for comparison.
